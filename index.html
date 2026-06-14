@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nostra — Premium Streetwear</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Nav Search Overlay -->
+  <div class="nav-search-overlay" id="navSearchOverlay">
+    <div class="nav-search-inner">
+      <input type="text" id="navSearchInput" placeholder="Search products, brands…" oninput="navSearchSuggest(this.value)" />
+      <button onclick="toggleNavSearch()">✕</button>
+    </div>
+    <div class="nav-search-results" id="navSearchResults"></div>
+  </div>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    Sign up & get <span>20% OFF</span> your first order — Free shipping on orders over ₹1999
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Nos<span>tra</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="#new-arrival">New Arrivals</a></li>
+        <li><a href="#most-wanted">Most Wanted</a></li>
+        <li><a href="collections.html">Collections</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-icons">
+        <button title="Search" onclick="toggleNavSearch()">🔍</button>
+        <button title="Wishlist">♡</button>
+        <button title="Cart" class="cart-btn">🛍 <span class="cart-count" id="cartCount">0</span></button>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">Home</a>
+      <a href="#new-arrival">New Arrivals</a>
+      <a href="#most-wanted">Most Wanted</a>
+      <a href="collections.html">Collections</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-pattern"></div>
+    <div class="hero-content">
+      <div class="hero-text">
+        <p class="eyebrow">Summer 2025 Drop</p>
+        <h1 class="hero-headline playfair">
+          Level Up<br />Your
+          <em>Style.</em>
+        </h1>
+        <p class="hero-sub">Curated streetwear from the world's most coveted brands. Express yourself, unapologetically.</p>
+        <div class="hero-cta">
+          <a href="collections.html" class="btn btn-gold">Shop Collection</a>
+          <a href="#new-arrival" class="btn btn-outline" style="color:var(--cream);border-color:rgba(255,255,255,0.3)">New Arrivals</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="stat-num">200+</div>
+            <div class="stat-label">Brands</div>
+          </div>
+          <div>
+            <div class="stat-num">50K</div>
+            <div class="stat-label">Customers</div>
+          </div>
+          <div>
+            <div class="stat-num">4.9★</div>
+            <div class="stat-label">Rating</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-image-grid">
+        <div class="hero-img-card">
+          <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500&q=80" alt="Fashion 1" />
+          <span class="hero-img-tag">New Drop</span>
+        </div>
+        <div class="hero-img-card">
+          <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=500&q=80" alt="Fashion 2" />
+          <span class="hero-img-tag">Sale</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brands Marquee -->
+  <section class="brands-section">
+    <div class="marquee-track" id="marqueeTrack">
+      <span class="marquee-item">NIKE</span>
+      <span class="marquee-item">ADIDAS</span>
+      <span class="marquee-item">PUMA</span>
+      <span class="marquee-item">NEW BALANCE</span>
+      <span class="marquee-item">REEBOK</span>
+      <span class="marquee-item">VANS</span>
+      <span class="marquee-item">CONVERSE</span>
+      <span class="marquee-item">CHAMPION</span>
+      <span class="marquee-item">TOMMY</span>
+      <span class="marquee-item">LEVIS</span>
+      <!-- Duplicate for seamless loop -->
+      <span class="marquee-item">NIKE</span>
+      <span class="marquee-item">ADIDAS</span>
+      <span class="marquee-item">PUMA</span>
+      <span class="marquee-item">NEW BALANCE</span>
+      <span class="marquee-item">REEBOK</span>
+      <span class="marquee-item">VANS</span>
+      <span class="marquee-item">CONVERSE</span>
+      <span class="marquee-item">CHAMPION</span>
+      <span class="marquee-item">TOMMY</span>
+      <span class="marquee-item">LEVIS</span>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features-section">
+    <div class="container">
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">✅</div>
+          <h3 class="feature-title">100% Original</h3>
+          <p class="feature-desc">Every product is authenticated and sourced directly from brand partners. No fakes, ever.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔄</div>
+          <h3 class="feature-title">Easy Returns</h3>
+          <p class="feature-desc">Not satisfied? Return within 30 days, no questions asked. Your happiness is our priority.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🚚</div>
+          <h3 class="feature-title">Free Shipping</h3>
+          <p class="feature-desc">Free pan-India delivery on all orders above ₹1999. Express delivery available.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💎</div>
+          <h3 class="feature-title">New Drops Daily</h3>
+          <p class="feature-desc">Fresh arrivals every day from the world's most sought-after streetwear labels.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- New Arrivals -->
+  <section class="products-section" id="new-arrival">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="section-label">Fresh In</p>
+          <h2 class="section-title">New Arrivals</h2>
+        </div>
+        <a href="collections.html" class="view-all">View All →</a>
+      </div>
+      <div class="products-grid">
+
+        <div class="product-card" data-name="Oversized Street Tee">
+          <div class="product-img">
+            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&q=80" alt="Oversized Street Tee" />
+            <span class="product-badge badge-new">New</span>
+            <button class="product-wish">♡</button>
+            <button class="quick-add">Quick Add</button>
+          </div>
+          <div class="product-info">
+            <p class="product-name">Oversized Street Tee</p>
+            <div class="product-price">
+              <span class="price-current">₹1,299</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card" data-name="Cargo Joggers">
+          <div class="product-img">
+            <img src="https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=600&q=80" alt="Cargo Joggers" />
+            <span class="product-badge badge-new">New</span>
+            <button class="product-wish">♡</button>
+            <button class="quick-add">Quick Add</button>
+          </div>
+          <div class="product-info">
+            <p class="product-name">Cargo Joggers</p>
+            <div class="product-price">
+              <span class="price-current">₹2,199</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card" data-name="Graphic Hoodie">
+          <div class="product-img">
+            <img src="https://images.unsplash.com/photo-1556821840-3a63f15732ce?w=600&q=80" alt="Graphic Hoodie" />
+            <span class="product-badge badge-sale">Sale</span>
+            <button class="product-wish">♡</button>
+            <button class="quick-add">Quick Add</button>
+          </div>
+          <div class="product-info">
+            <p class="product-name">Graphic Hoodie</p>
+            <div class="product-price">
+              <span class="price-current">₹2,799</span>
+              <span class="price-old">₹3,499</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card" data-name="Slim Fit Chinos">
+          <div class="product-img">
+            <img src="https://images.unsplash.com/photo-1584370848010-d7fe6bc767ec?w=600&q=80" alt="Slim Fit Chinos" />
+            <span class="product-badge badge-new">New</span>
+            <button class="product-wish">♡</button>
+            <button class="quick-add">Quick Add</button>
+          </div>
+          <div class="product-info">
+            <p class="product-name">Slim Fit Chinos</p>
+            <div class="product-price">
+              <span class="price-current">₹1,799</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Offer Banner -->
+  <section class="offer-section">
+    <div class="container">
+      <div class="offer-banner">
+        <div class="offer-content">
+          <span class="offer-tag">Limited Offer</span>
+          <h2 class="offer-title playfair">35% OFF<br />First 30 Customers</h2>
+          <p class="offer-sub">Exclusive summer flash sale. Don't miss your chance to grab premium streetwear at unbeatable prices.</p>
+          <div class="offer-countdown">
+            <div class="count-box">
+              <span class="count-num" id="hours">08</span>
+              <div class="count-label">Hours</div>
+            </div>
+            <div class="count-box">
+              <span class="count-num" id="mins">45</span>
+              <div class="count-label">Mins</div>
+            </div>
+            <div class="count-box">
+              <span class="count-num" id="secs">30</span>
+              <div class="count-label">Secs</div>
+            </div>
+          </div>
+          <a href="collections.html" class="btn btn-gold">Shop Now</a>
+        </div>
+        <div class="offer-img">
+          <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=800&q=80" alt="Summer Sale" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Most Wanted -->
+  <section class="products-section" id="most-wanted">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="section-label">Fan Favourites</p>
+          <h2 class="section-title">Most Wanted</h2>
+        </div>
+        <a href="collections.html" class="view-all">View All →</a>
+      </div>
+      <div class="products-grid">
+
+        <div class="product-card">
+          <div class="product-img">
+            <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=600&q=80" alt="Bomber Jacket" />
+            <span class="product-badge badge-sale">Sale</span>
+            <button class="product-wish">♡</button>
+            <button class="quick-add">Quick Add</button>
+          </div>
+          <div class="product-info">
+            <p class="product-name">Premium Bomber Jacket</p>
+            <div class="product-price">
+              <span class="price-current">₹4,499</span>
+              <span class="price-old">₹5,999</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-img">
+            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600&q=80" alt="Denim Jacket" />
+            <button class="product-wish">♡</button>
+            <button class="quick-add">Quick Add</button>
+          </div>
+          <div class="product-info">
+            <p class="product-name">Raw Denim Jacket</p>
+            <div class="product-price">
+              <span class="price-current">₹3,999</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-img">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80" alt="Sneakers" />
+            <span class="product-badge badge-new">New</span>
+            <button class="product-wish">♡</button>
+            <button class="quick-add">Quick Add</button>
+          </div>
+          <div class="product-info">
+            <p class="product-name">Air Cushion Sneakers</p>
+            <div class="product-price">
+              <span class="price-current">₹5,299</span>
+              <span class="price-old">₹6,499</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-img">
+            <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=600&q=80" alt="Track Suit" />
+            <button class="product-wish">♡</button>
+            <button class="quick-add">Quick Add</button>
+          </div>
+          <div class="product-info">
+            <p class="product-name">Retro Track Set</p>
+            <div class="product-price">
+              <span class="price-current">₹3,499</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter-section">
+    <div class="container">
+      <div class="newsletter-inner">
+        <p class="section-label">Stay in the loop</p>
+        <h2 class="section-title">Join the Nostra Club</h2>
+        <p>Get early access to drops, exclusive discounts, and style tips straight to your inbox.</p>
+        <div class="newsletter-form">
+          <input type="email" id="newsletterEmail" placeholder="your@email.com" />
+          <button class="btn btn-dark" onclick="subscribeNewsletter()">Subscribe</button>
+        </div>
+        <p id="newsletterMsg" style="font-size:13px;color:var(--gold);margin-top:12px;display:none;">🎉 Welcome to the club!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">Nos<span>tra</span></a>
+          <p>Premium streetwear for those who set the trends rather than follow them. Quality you can feel.</p>
+          <div class="footer-social">
+            <div class="social-btn">𝕏</div>
+            <div class="social-btn">in</div>
+            <div class="social-btn">📷</div>
+            <div class="social-btn">▶</div>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="collections.html">All Collections</a></li>
+            <li><a href="#new-arrival">New Arrivals</a></li>
+            <li><a href="#most-wanted">Most Wanted</a></li>
+            <li><a href="collections.html">Sale</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Help</h4>
+          <ul>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="#">Sizing Guide</a></li>
+            <li><a href="#">Shipping Info</a></li>
+            <li><a href="#">Returns</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Use</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Nostra. All rights reserved.</p>
+        <p>Made with ❤️ in Chennai, India</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

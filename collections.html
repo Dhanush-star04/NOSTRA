@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collections — Nostra</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    Sign up & get <span>20% OFF</span> your first order — Free shipping on orders over ₹1999
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Nos<span>tra</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#new-arrival">New Arrivals</a></li>
+        <li><a href="index.html#most-wanted">Most Wanted</a></li>
+        <li><a href="collections.html" class="active">Collections</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-icons">
+        <button title="Wishlist">♡</button>
+        <button title="Cart" class="cart-btn">🛍 <span class="cart-count" id="cartCount">0</span></button>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">Home</a>
+      <a href="index.html#new-arrival">New Arrivals</a>
+      <a href="index.html#most-wanted">Most Wanted</a>
+      <a href="collections.html">Collections</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Collections Hero -->
+  <section class="collections-hero">
+    <div class="container">
+      <p class="section-label">Browse All</p>
+      <h1 class="section-title" style="color:var(--cream)">Our Collections</h1>
+    </div>
+  </section>
+
+  <!-- Filter Bar -->
+  <div class="filter-bar">
+    <div class="filter-inner">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search products…"
+          oninput="applyFilters()"
+        />
+      </div>
+      <div class="filter-pills">
+        <button class="pill active" data-category="all" onclick="setCategory(this)">All</button>
+        <button class="pill" data-category="tshirts" onclick="setCategory(this)">T-Shirts</button>
+        <button class="pill" data-category="hoodies" onclick="setCategory(this)">Hoodies</button>
+        <button class="pill" data-category="jackets" onclick="setCategory(this)">Jackets</button>
+        <button class="pill" data-category="pants" onclick="setCategory(this)">Pants</button>
+        <button class="pill" data-category="footwear" onclick="setCategory(this)">Footwear</button>
+        <button class="pill" data-category="sale" onclick="setCategory(this)">Sale</button>
+      </div>
+      <select class="sort-select" id="sortSelect" onchange="applyFilters()">
+        <option value="default">Sort: Featured</option>
+        <option value="price-low">Price: Low to High</option>
+        <option value="price-high">Price: High to Low</option>
+        <option value="name-az">Name: A–Z</option>
+        <option value="name-za">Name: Z–A</option>
+      </select>
+      <div class="price-range-wrap">
+        <label class="price-range-label">Up to <span id="priceDisplay">₹7,000</span></label>
+        <input type="range" id="priceRange" min="500" max="7000" step="100" value="7000"
+          oninput="updatePriceDisplay(this.value); applyFilters()" class="price-slider" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Collections Grid -->
+  <section class="collections-section">
+    <div class="container">
+      <p class="results-info" id="resultsInfo">Showing all products</p>
+      <div class="collections-grid" id="collectionsGrid">
+
+        <!-- Product Cards — data-category, data-price, data-name used by JS -->
+
+        <div class="product-card" data-category="tshirts" data-price="1299" data-name="Oversized Street Tee">
+          <div class="product-img">
+            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&q=80" alt="Oversized Street Tee" />
+            <span class="product-badge badge-new">New</span>
+            <button class="product-wish">♡</button>
+            <button class="quick-add">Quick Add</button>
+          </div>
+          <div class="product-info">
+            <p class="product-name">Oversized Street Tee</p>
+            <div class="product-price"><span class="price-current">₹1,299</span></div>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="pants" data-price="2199" data-name="Cargo Joggers">
+          <div class="product-img">
+            <img src="https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=600&q=80" alt="Cargo Joggers" />
+            <span class="product-badge badge-new">New</span>
+            <button class="product-wish">♡</button>
+            <button class="quick-add">Quick Add</button>
+          </div>
+          <div class="product-info">
+            <p class="product-name">Cargo Joggers</p>
+            <div class="product-price"><span class="price-current">₹2,199</span></div>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="hoodies sale" data-price="2799" data-name="Graphic Hoodie" data-original="3499">
+          <div class="product-img">
+            <img src="https://images.unsplash.com/photo-1556821840-3a63f15732ce?w=600&q=80" alt="Graphic Hoodie" />
+            <span class="product-badge badge-sale">Sale</span>
+            <button class="product-wish">♡</button>
+            <button class="quick-add">Quick Add</button>
+          </div>
+          <div class="product-info">
+            <p class="product-name">Graphic Hoodie</p>
+            <div class="product-price">
+              <span class="price-current">₹2,799</span>
+              <span class="price-old">₹3,499</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="pants" data-price="1799" data-name="Slim Fit Chinos">
+          <div class="product-img">
+            <img src="https://images.unsplash.com/photo-1584370848010-d7fe6bc767ec?w=600&q=80" alt="Slim Fit Chinos" />
+            <span class="product-badge badge-new">New</span>
+            <button class="product-wish">♡</button>
+            <button class="quick-add">Quick Add</button>
+          </div>
+          <div class="product-info">
+            <p class="product-name">Slim Fit Chinos</p>
+            <div class="product-price"><span class="price-current">₹1,799</span></div>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="jackets sale" data-price="4499" data-name="Premium Bomber Jacket" data-original="5999">
+          <div class="product-img">
+            <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=600&q=80" alt="Bomber Jacket" />
+            <span class="product-badge badge-sale">Sale</span>
+            <button class="product-wish">♡</button>
+            <button class="quick-add">Quick Add</button>
+          </div>
+          <div class="product-info">
+            <p class="product-name">Premium Bomber Jacket</p>
+            <div class="product-price">
+              <span class="price-current">₹4,499</span>
+              <span class="price-old">₹5,999</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="jackets" data-price="3999" data-name="Raw Denim Jacket">
+          <div class="product-img">
+            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600&q=80" alt="Denim Jacket" />
+            <button class="product-wish">♡</button>
+            <button class="quick-add">Quick Add</button>
+          </div>
+          <div class="product-info">
+            <p class="product-name">Raw Denim Jacket</p>
+            <div class="product-price"><span class="price-current">₹3,999</span></div>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="footwear sale" data-price="5299" data-name="Air Cushion Sneakers" data-original="6499">
+          <div class="product-img">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80" alt="Sneakers" />
+            <span class="product-badge badge-new">New</span>
+            <button class="product-wish">♡</button>
+            <button class="quick-add">Quick Add</button>
+          </div>
+          <div class="product-info">
+            <p class="product-name">Air Cushion Sneakers</p>
+            <div class="product-price">
+              <span class="price-current">₹5,299</span>
+              <span class="price-old">₹6,499</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="tshirts pants" data-price="3499" data-name="Retro Track Set">
+          <div class="product-img">
+            <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=600&q=80" alt="Track Set" />
+            <button class="product-wish">♡</button>
+            <button class="quick-add">Quick Add</button>
+          </div>
+          <div class="product-info">
+            <p class="product-name">Retro Track Set</p>
+            <div class="product-price"><span class="price-current">₹3,499</span></div>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="tshirts" data-price="899" data-name="Classic White Tee">
+          <div class="product-img">
+            <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=600&q=80" alt="White Tee" />
+            <button class="product-wish">♡</button>
+            <button class="quick-add">Quick Add</button>
+          </div>
+          <div class="product-info">
+            <p class="product-name">Classic White Tee</p>
+            <div class="product-price"><span class="price-current">₹899</span></div>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="hoodies" data-price="3199" data-name="Zip-Up Fleece Hoodie">
+          <div class="product-img">
+            <img src="https://images.unsplash.com/photo-1509942774463-acf339cf87d5?w=600&q=80" alt="Zip Hoodie" />
+            <span class="product-badge badge-new">New</span>
+            <button class="product-wish">♡</button>
+            <button class="quick-add">Quick Add</button>
+          </div>
+          <div class="product-info">
+            <p class="product-name">Zip-Up Fleece Hoodie</p>
+            <div class="product-price"><span class="price-current">₹3,199</span></div>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="footwear" data-price="2499" data-name="Canvas Low-Top Shoes">
+          <div class="product-img">
+            <img src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=600&q=80" alt="Canvas Shoes" />
+            <button class="product-wish">♡</button>
+            <button class="quick-add">Quick Add</button>
+          </div>
+          <div class="product-info">
+            <p class="product-name">Canvas Low-Top Shoes</p>
+            <div class="product-price"><span class="price-current">₹2,499</span></div>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="pants sale" data-price="1499" data-name="Relaxed Linen Pants" data-original="1999">
+          <div class="product-img">
+            <img src="https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=600&q=80" alt="Linen Pants" />
+            <span class="product-badge badge-sale">Sale</span>
+            <button class="product-wish">♡</button>
+            <button class="quick-add">Quick Add</button>
+          </div>
+          <div class="product-info">
+            <p class="product-name">Relaxed Linen Pants</p>
+            <div class="product-price">
+              <span class="price-current">₹1,499</span>
+              <span class="price-old">₹1,999</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- No Results -->
+        <div class="no-results" id="noResults">
+          <div class="no-results-icon">🔍</div>
+          <h3>No products found</h3>
+          <p>Try a different search term or category filter.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">Nos<span>tra</span></a>
+          <p>Premium streetwear for those who set the trends rather than follow them.</p>
+          <div class="footer-social">
+            <div class="social-btn">𝕏</div>
+            <div class="social-btn">in</div>
+            <div class="social-btn">📷</div>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="collections.html">All Collections</a></li>
+            <li><a href="index.html#new-arrival">New Arrivals</a></li>
+            <li><a href="#">Sale</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Help</h4>
+          <ul>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="#">Shipping Info</a></li>
+            <li><a href="#">Returns</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Nostra. All rights reserved.</p>
+        <p>Made with ❤️ in Chennai, India</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
